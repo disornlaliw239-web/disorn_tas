@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>สั่งอาหาร</title>
+</head>
+
+<body>
+
+<h2>สั่งอาหาร</h2>
+
+<input id="name" placeholder="ชื่อลูกค้า"><br><br>
+<input id="menu" placeholder="เมนูอาหาร"><br><br>
+<input id="quantity" placeholder="จำนวน"><br><br>
+<input id="price" placeholder="ราคา"><br><br>
+
+<button onclick="sendOrder()">สั่งซื้อ</button>
+
+<script>
+
+function sendOrder(){
+
+const url="https://script.google.com/macros/s/AKfycbwaG9hmTvqyZQZxz4wCATENctP8ZqeZKEP5eEnZwjvWjiVQ0oEblC30GIk_LUenBk-z/exec";
+
+const data={
+order_id:Math.floor(Math.random()*10000),
+name:document.getElementById("name").value,
+menu:document.getElementById("menu").value,
+quantity:document.getElementById("quantity").value,
+price:document.getElementById("price").value
+};
+
+fetch(url,{
+method:"POST",
+body:JSON.stringify(data)
+})
+.then(res=>res.json())
+.then(data=>{
+alert("บันทึกออเดอร์แล้ว");
+})
+
+}
+
+</script>
+
+</body>
+
+</html>
